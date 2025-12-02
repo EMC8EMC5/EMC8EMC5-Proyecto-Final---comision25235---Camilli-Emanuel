@@ -1,0 +1,37 @@
+/* src/pages/Servicios/Servicios.module.css */
+
+.pageContainer {
+    padding: 40px;
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    /* Usa la sombra definida para el contenedor principal de Contactos si deseas más énfasis */
+    /* box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); */ 
+}
+
+.header {
+    color: var(--color-negro);
+    border-bottom: 2px solid var(--color-gris-claro);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.serviceList {
+    list-style-type: none;
+    padding: 0;
+}
+
+.serviceItem {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border-left: 5px solid var(--color-acento);
+    /* Añadimos transición para una mejor experiencia de usuario */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.serviceItem:hover {
+    /* Efecto de elevación al pasar el mouse */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}

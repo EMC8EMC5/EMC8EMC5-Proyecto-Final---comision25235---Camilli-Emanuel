@@ -1,0 +1,187 @@
+/* src/styles/main.css */
+
+/* Definición de Variables CSS con los colores solicitados */
+:root {
+    --color-gris-oscuro: #878787;      /* R:135 G:135 B:135 */
+    --color-acento: #FAB72B;          /* R:250 G:183 B:46 (Acentos/Botones) */
+    --color-gris-claro: #B2B2B2;      /* R:178 G:178 B:178 */
+    --color-negro: #000000;           /* R:0 G:0 B:0 */
+    --color-blanco: #FFFFFF;          /* R:255 G:255 B:255 */
+
+    /* Estilos de espaciado y fuente */
+    --padding-page: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--color-negro);
+    /* 🛑 CRÍTICO: CAMBIO FINAL PARA EL FONDO LATERAL DORADO/MARRÓN */
+    background-color: #4A371B; /* Color marrón oscuro de la paleta */
+    overflow-x: hidden; 
+}
+
+/* ---------------------------------------------------- */
+/* FONDO DE LAS PÁGINAS (APLICACIÓN DE IMAGEN) */
+/* ---------------------------------------------------- */
+.page-container {
+    min-height: calc(100vh - 100px);
+    padding: var(--padding-page);
+    
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.4), 
+        rgba(0, 0, 0, 0.4)
+    ), url('/ecommerce-bg.jpg'); 
+    
+    background-size: cover;          
+    background-position: center center; 
+    background-attachment: fixed;    
+    
+    overflow-x: hidden; 
+}
+
+/* ---------------------------------------------------- */
+/* ESTILOS PARA CONTENIDO SECUNDARIO (Login/Register, etc.) */
+/* ---------------------------------------------------- */
+
+.page-content-box, 
+.form-container {
+    /* Fondo para cajas de contenido (Login, Contáctanos, Servicios, etc.) */
+    background-image: linear-gradient(to right, #2c271e 0%, #6e4e1e 50%, #2c271e 100%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7); 
+    color: var(--color-blanco); 
+    padding: 30px; 
+    border-radius: 8px; 
+}
+
+.page-content-box h1, 
+.page-content-box .page-header {
+    color: var(--color-acento) !important;
+}
+
+/* Título de productos con degradado y texto negro */
+.header-box-degradado {
+    background-image: linear-gradient(to right, #2c271e 0%, #6e4e1e 50%, #2c271e 100%);
+    color: var(--color-negro); 
+    display: inline-block; 
+    padding: 10px 30px; 
+    margin-bottom: 20px;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); 
+}
+
+.header-box-degradado h1 {
+    color: var(--color-negro) !important; 
+    font-size: 2em; 
+    margin: 0; 
+}
+
+/* ---------------------------------------------------- */
+/* 🛑 ESTILOS PARA EL CARRUSEL DINÁMICO Y SIMÉTRICO */
+/* ---------------------------------------------------- */
+
+.carousel-container {
+    background-image: linear-gradient(to right, #3c372e 0%, #7e5e2e 50%, #3c372e 100%);
+    padding: 30px 20px;
+    margin-bottom: 30px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    
+    /* Oculta el desbordamiento interno del track */
+    overflow: hidden; 
+    overflow-x: hidden; 
+    width: 100%;
+    
+    /* Centra el carrusel en la página y limita su ancho */
+    max-width: 1200px;
+    margin: 0 auto 30px auto; 
+}
+
+.carousel-title {
+    color: var(--color-acento); 
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 1px 1px 3px var(--color-negro);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out; 
+    gap: 15px; /* Ajuste del gap */
+    width: fit-content; 
+    padding-bottom: 5px; 
+}
+
+.carousel-item {
+    /* TAMAÑO FIJO para simetría (300px + 15px de gap) */
+    min-width: 300px; 
+    width: 300px; 
+    flex-shrink: 0; 
+}
+
+/* ---------------------------------------------------- */
+/* ESTILOS DE TARJETAS Y OTROS (Se mantienen) */
+/* ---------------------------------------------------- */
+
+.product-card-container {
+    background-color: #1a1a1a; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); 
+    color: var(--color-blanco); 
+    padding: 15px; 
+    border-radius: 8px; 
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card-container:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7); 
+}
+
+/* Estilos de enlaces, botones y footer (se mantienen) */
+
+a {
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s; 
+}
+
+.btn-primary {
+    background-color: var(--color-acento);
+    color: var(--color-negro);
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.footer-container {
+    /* 🛑 CRÍTICO: Usamos el mismo color de fondo del body para una transición suave */
+    background-color: #4A371B; 
+    color: var(--color-blanco);
+    padding: 20px;
+    text-align: center;
+    height: 80px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9em;
+    width: 100%;
+}
+
+/* MEDIA QUERIES (se mantienen) */
+@media (max-width: 768px) {
+    .page-container {
+        padding: var(--padding-page);
+    }
+    .carousel-item {
+        min-width: 90vw; 
+    }
+}
